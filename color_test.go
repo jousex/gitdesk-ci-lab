@@ -19,3 +19,13 @@ func TestParseHexValid(t *testing.T) {
 		t.Fatalf("got (%d,%d,%d)", r, g, b)
 	}
 }
+
+func TestParseHexShorthand(t *testing.T) {
+	r, g, b, err := ParseHex("#f0a")
+	if err != nil {
+		t.Fatalf("unexpected err: %v", err)
+	}
+	if r != 0xff || g != 0x00 || b != 0xaa {
+		t.Fatalf("expected (255,0,170), got (%d,%d,%d)", r, g, b)
+	}
+}
