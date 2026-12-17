@@ -10,6 +10,14 @@ func TestFormatRGBValid(t *testing.T) {
 	}
 }
 
+func TestFormatRGBClamps(t *testing.T) {
+	got := FormatRGB(-10, 300, 128)
+	want := "\x1b[38;2;0;255;128m"
+	if got != want {
+		t.Fatalf("got %q, want %q", got, want)
+	}
+}
+
 func TestParseHexValid(t *testing.T) {
 	r, g, b, err := ParseHex("#1a2b3c")
 	if err != nil {
