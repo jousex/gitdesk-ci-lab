@@ -18,7 +18,13 @@ func FormatRGB(r, g, b int) string {
 // ParseHex parses a 3-digit #RGB or 6-digit #RRGGBB hex string into RGB components.
 func ParseHex(raw string) (int, int, int, error) {
 	s := strings.TrimPrefix(strings.TrimSpace(raw), "#")
-	if len(s) != 3 && len(s) != 6 {
+	switch len(s) {
+	case 3:
+		// Expand #RGB to #RRGGBB by doubling each nibble.
+		s = string([]byte{s[0], s[0], s[1], s[1], s[2], s[2]})
+	case 6:
+		// Already full form.
+	default:
 		return 0, 0, 0, ErrInvalidHex
 	}
 	v, err := strconv.ParseUint(s, 16, 32)
