@@ -10,9 +10,19 @@ import (
 var ErrInvalidHex = errors.New("invalid hex color")
 
 // FormatRGB returns an ANSI 24-bit foreground sequence.
-// Channels outside [0, 255] are supposed to be clamped per README.
+// Channels outside [0, 255] are clamped into that range.
 func FormatRGB(r, g, b int) string {
-	return fmt.Sprintf("\x1b[38;2;%d;%d;%dm", r, g, b)
+	return fmt.Sprintf("\x1b[38;2;%d;%d;%dm", clamp(r), clamp(g), clamp(b))
+}
+
+func clamp(v int) int {
+	if v < 0 {
+		return 0
+	}
+	if v > 255 {
+		return 255
+	}
+	return v
 }
 
 // ParseHex parses a 6-digit #RRGGBB hex string into RGB components.
