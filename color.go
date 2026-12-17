@@ -15,10 +15,10 @@ func FormatRGB(r, g, b int) string {
 	return fmt.Sprintf("\x1b[38;2;%d;%d;%dm", r, g, b)
 }
 
-// ParseHex parses a 6-digit #RRGGBB hex string into RGB components.
+// ParseHex parses a 3-digit #RGB or 6-digit #RRGGBB hex string into RGB components.
 func ParseHex(raw string) (int, int, int, error) {
 	s := strings.TrimPrefix(strings.TrimSpace(raw), "#")
-	if len(s) != 6 {
+	if len(s) != 3 && len(s) != 6 {
 		return 0, 0, 0, ErrInvalidHex
 	}
 	v, err := strconv.ParseUint(s, 16, 32)
